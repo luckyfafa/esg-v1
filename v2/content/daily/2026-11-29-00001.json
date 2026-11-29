@@ -1,0 +1,182 @@
+{
+  "slug": "2026-11-29-00001",
+  "date": "2026-11-29",
+  "code": "00001",
+  "company": "長和",
+  "industry": "综合",
+  "angle": "范围三：这家公司把边界划到哪一步",
+  "hook": "長和这份《2025 SUSTAINABILITY REPORT》共 209 页，类型判断为独立可持续发展报告，可读取 15 条带页码的书签。我们先不从头读，用 6 个定位点（董事会声明 p185、重要性评估 p9、气候与排放 p49、范围一/二排放 p165）搭结构，再对照 9 家机构的公开评级。",
+  "why": "选这份报告，是因为它同时提供了三个可练习的点：独立可持续发展报告的文件结构、6 个可核对章节、9 家机构的公开评级。综合行业的读者可以把同一套定位动作复用到其他公司。",
+  "reading_map": [
+    {
+      "section": "董事会声明",
+      "locator": "PDF p185",
+      "look_for": "董事会对 ESG 的监管、策略与目标检讨",
+      "clause": "B-13"
+    },
+    {
+      "section": "重要性评估",
+      "locator": "PDF p9",
+      "look_for": "议题识别过程、持份者参与、优次排列",
+      "clause": "B-14"
+    },
+    {
+      "section": "气候与排放",
+      "locator": "PDF p49",
+      "look_for": "气候风险、情景分析、目标与排放",
+      "clause": "D-19"
+    },
+    {
+      "section": "范围一/二排放",
+      "locator": "PDF p165",
+      "look_for": "排放边界、基准年、总量与强度",
+      "clause": "C-A1.1"
+    },
+    {
+      "section": "范围三排放",
+      "locator": "PDF p183",
+      "look_for": "价值链类别、估算方法与覆盖范围",
+      "clause": "C-A1.2 / D-17"
+    },
+    {
+      "section": "鉴证",
+      "locator": "PDF p19",
+      "look_for": "保证等级、覆盖指标、结论措辞",
+      "clause": "B-14"
+    }
+  ],
+  "observations": [
+    "《2025 SUSTAINABILITY REPORT》由港交所披露易于 2026-04-17 公布，共 209 页，类型判断为独立可持续发展报告；可读取带页码的书签 15 条。",
+    "关键词定位结果：董事会声明 p185、重要性评估 p9、气候与排放 p49、范围一/二排放 p165、范围三排放 p183、鉴证 p19、员工与社会 p150、GRI 内容索引 p200。未定位：无。页码为 PDF 页序，需与报告目录核对。",
+    "文本中检出：GRI、港交所附录 C2、TCFD、ISSB、CDP；鉴证：未检出独立鉴证声明。",
+    "范围三内容出现在 p183。综合公司的价值链边界通常比直接排放更关键，先确认报告覆盖了哪几类，再看是否给出数字。",
+    "评级快照共 9 家机构有结果，MSCI 为 BB（2026-11-12）；1 家结果超过 365 天。"
+  ],
+  "rating_read": "本期快照抓取于 2026-11-29，共 9 家机构有公开结果。MSCI 为 BB（2026-11-12），按七档口径属于平均档。其余机构：标普 40+、商道融绿 A-、联合赤道 A+、中诚信 BBB、秩鼎 71.16(AA)。其中 1 家结果超过 365 天，只作历史参考。不同机构的行业调整、指标权重与数据年份不同，字母与分数不可横向比较；这里只并列呈现，不替机构下结论。",
+  "questions": [
+    "董事会在 p185 的声明，是否同时覆盖监管、策略与目标检讨？",
+    "范围一/二/三的边界写在哪一页？哪些类别只给方法、没有数字？",
+    "MSCI 为 BB（2026-11-12），与国内机构的字母分档能不能直接比较？"
+  ],
+  "skills": [
+    {
+      "name": "报告类型识别",
+      "how": "先看标题、期间与附件清单，确认是独立 ESG 报告、整合年报还是中期报告"
+    },
+    {
+      "name": "关键词定位",
+      "how": "用中英文关键词在 PDF 中检索章节，再回目录核对页码与起止范围"
+    },
+    {
+      "name": "范围三边界",
+      "how": "先列价值链类别，再确认哪些类别有数据、哪些只给方法"
+    }
+  ],
+  "takeaway": "范围三的难点不是算，而是先划清边界。",
+  "report": {
+    "title": "2025 SUSTAINABILITY REPORT",
+    "release_date": "2026-04-17",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0417/2026041700536.pdf",
+    "pages": 209,
+    "source": "港交所披露易"
+  },
+  "seo": {
+    "title": "長和（00001）ESG 报告拆解：范围三：这家公司把边界划到哪一步",
+    "description": "長和（00001）《2025 SUSTAINABILITY REPORT》拆解：报告阅读地图、章节页码与公开评级快照，MSCI BB，并说明不同机构评级口径的差异。"
+  },
+  "ratings": [
+    {
+      "agency": "MSCI",
+      "rating": "BB",
+      "rating_date": "2026-11-12",
+      "environmental": "4.24",
+      "social": "1.9",
+      "governance": "5.04",
+      "stale": false
+    },
+    {
+      "agency": "标普",
+      "rating": "40+",
+      "rating_date": "2026-03-03",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "商道融绿",
+      "rating": "A-",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "联合赤道",
+      "rating": "A+",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "中诚信",
+      "rating": "BBB",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "71.16(AA)",
+      "rating_date": "2026Q4",
+      "environmental": "77.02(AA)",
+      "social": "61.16(A)",
+      "governance": "73.87(AA)",
+      "stale": false
+    },
+    {
+      "agency": "华证",
+      "rating": "BB",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "妙盈",
+      "rating": "A",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "中财绿金院",
+      "rating": "A+",
+      "rating_date": "2019Q2",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": true
+    }
+  ],
+  "rating_meta": {
+    "count": 9,
+    "stale_count": 1,
+    "msci": {
+      "rating": "BB",
+      "date": "2026-11-12"
+    },
+    "fetched_at": "2026-11-29",
+    "source": "新浪财经 ESG 公开数据",
+    "source_url": "https://finance.sina.com.cn/",
+    "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。"
+  }
+}
