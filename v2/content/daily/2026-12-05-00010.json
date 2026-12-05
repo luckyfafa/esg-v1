@@ -1,0 +1,173 @@
+{
+  "slug": "2026-12-05-00010",
+  "date": "2026-12-05",
+  "code": "00010",
+  "company": "恒隆集團",
+  "industry": "综合",
+  "angle": "范围三：这家公司把边界划到哪一步",
+  "hook": "恒隆集團这份《Sustainability Report 2025》共 247 页，类型判断为独立可持续发展报告，可读取 208 条带页码的书签。我们先不从头读，用 6 个定位点（董事会声明 p181、重要性评估 p17、气候与排放 p151、范围一/二排放 p159）搭结构，再对照 8 家机构的公开评级。",
+  "why": "选这份报告，是因为它同时提供了三个可练习的点：独立可持续发展报告的文件结构、6 个可核对章节、8 家机构的公开评级。综合行业的读者可以把同一套定位动作复用到其他公司。",
+  "reading_map": [
+    {
+      "section": "董事会声明",
+      "locator": "PDF p181",
+      "look_for": "董事会对 ESG 的监管、策略与目标检讨",
+      "clause": "B-13"
+    },
+    {
+      "section": "重要性评估",
+      "locator": "PDF p17 · 2025 Materiality Review Pro…",
+      "look_for": "议题识别过程、持份者参与、优次排列",
+      "clause": "B-14"
+    },
+    {
+      "section": "气候与排放",
+      "locator": "PDF p151 · Summary Table of Residual C…",
+      "look_for": "气候风险、情景分析、目标与排放",
+      "clause": "D-19"
+    },
+    {
+      "section": "范围一/二排放",
+      "locator": "PDF p159",
+      "look_for": "排放边界、基准年、总量与强度",
+      "clause": "C-A1.1"
+    },
+    {
+      "section": "范围三排放",
+      "locator": "PDF p176 · Scope 3 Emissions Data Repo…",
+      "look_for": "价值链类别、估算方法与覆盖范围",
+      "clause": "C-A1.2 / D-17"
+    },
+    {
+      "section": "鉴证",
+      "locator": "PDF p175 · Appendix 7 – Independent As…",
+      "look_for": "保证等级、覆盖指标、结论措辞",
+      "clause": "B-14"
+    }
+  ],
+  "observations": [
+    "《Sustainability Report 2025》由港交所披露易于 2026-03-26 公布，共 247 页，类型判断为独立可持续发展报告；可读取带页码的书签 208 条。",
+    "关键词定位结果：董事会声明 p181、重要性评估 p17、气候与排放 p151、范围一/二排放 p159、范围三排放 p176、鉴证 p175、员工与社会 p82、GRI 内容索引 p200。未定位：无。页码为 PDF 页序，需与报告目录核对。",
+    "文本中检出：GRI、港交所附录 C2、TCFD、ISSB、SASB、CDP；鉴证：未检出独立鉴证声明。",
+    "范围三内容出现在 p176。综合公司的价值链边界通常比直接排放更关键，先确认报告覆盖了哪几类，再看是否给出数字。",
+    "评级快照共 8 家机构有结果，MSCI 为 AA（2026-11-23）；0 家结果超过 365 天。"
+  ],
+  "rating_read": "本期快照抓取于 2026-12-05，共 8 家机构有公开结果。MSCI 为 AA（2026-11-23），按七档口径属于领先档。其余机构：标普 40+、商道融绿 A-、联合赤道 A、中诚信 BBB、秩鼎 66.76(A)。不同机构的行业调整、指标权重与数据年份不同，字母与分数不可横向比较；这里只并列呈现，不替机构下结论。",
+  "questions": [
+    "董事会在 p181 的声明，是否同时覆盖监管、策略与目标检讨？",
+    "范围一/二/三的边界写在哪一页？哪些类别只给方法、没有数字？",
+    "MSCI 为 AA（2026-11-23），与国内机构的字母分档能不能直接比较？"
+  ],
+  "skills": [
+    {
+      "name": "报告类型识别",
+      "how": "先看标题、期间与附件清单，确认是独立 ESG 报告、整合年报还是中期报告"
+    },
+    {
+      "name": "关键词定位",
+      "how": "用中英文关键词在 PDF 中检索章节，再回目录核对页码与起止范围"
+    },
+    {
+      "name": "范围三边界",
+      "how": "先列价值链类别，再确认哪些类别有数据、哪些只给方法"
+    }
+  ],
+  "takeaway": "范围三的难点不是算，而是先划清边界。",
+  "report": {
+    "title": "Sustainability Report 2025",
+    "release_date": "2026-03-26",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600658.pdf",
+    "pages": 247,
+    "source": "港交所披露易"
+  },
+  "seo": {
+    "title": "恒隆集團（00010）ESG 报告拆解：范围三：这家公司把边界划到哪一步",
+    "description": "恒隆集團（00010）《Sustainability Report 2025》拆解：报告阅读地图、章节页码与公开评级快照，MSCI AA，并说明不同机构评级口径的差异。"
+  },
+  "ratings": [
+    {
+      "agency": "MSCI",
+      "rating": "AA",
+      "rating_date": "2026-11-23",
+      "environmental": "4.7",
+      "social": "9.52",
+      "governance": "5.43",
+      "stale": false
+    },
+    {
+      "agency": "标普",
+      "rating": "40+",
+      "rating_date": "2026-02-02",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "商道融绿",
+      "rating": "A-",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "联合赤道",
+      "rating": "A",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "中诚信",
+      "rating": "BBB",
+      "rating_date": "2026Q2",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "66.76(A)",
+      "rating_date": "2026Q4",
+      "environmental": "71.63(AA)",
+      "social": "46.24(B)",
+      "governance": "79.98(AA)",
+      "stale": false
+    },
+    {
+      "agency": "华证",
+      "rating": "AA",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    },
+    {
+      "agency": "妙盈",
+      "rating": "A",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null,
+      "stale": false
+    }
+  ],
+  "rating_meta": {
+    "count": 8,
+    "stale_count": 0,
+    "msci": {
+      "rating": "AA",
+      "date": "2026-11-23"
+    },
+    "fetched_at": "2026-12-05",
+    "source": "新浪财经 ESG 公开数据",
+    "source_url": "https://finance.sina.com.cn/",
+    "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。"
+  }
+}
