@@ -161,12 +161,16 @@ h1,h2,h3{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:600;
 .observation-list{margin:0;padding-left:20px}
 .observation-list li{margin-bottom:14px;padding-left:4px}
 .question-list{counter-reset:q;list-style:none;margin:0;padding:0}
-.question-list li{counter-increment:q;position:relative;padding:14px 0 14px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.question-list li{counter-increment:q;position:relative;padding:14px 0 16px 44px;border-bottom:1px solid var(--line);font-size:15px}
 .question-list li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:"Noto Serif SC",serif;color:var(--accent);font-size:14px}
+.question-list .q-text{margin:0;font-weight:600;line-height:1.8}
+.q-answer{margin:10px 0 0;padding:12px 14px;background:var(--accent-soft);font-size:14px;line-height:1.85;color:var(--ink)}
+.q-label{display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em;margin-bottom:4px}
 .skill-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.skill-list li{background:var(--paper-raised);border:1px solid var(--line);padding:14px 16px;font-size:13px}
-.skill-list strong{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
-.skill-list span{color:var(--muted)}
+.skill-list li{background:var(--paper-raised);border:1px solid var(--line);padding:16px 18px;font-size:13px}
+.skill-list strong{display:block;font-size:14px;margin-bottom:8px;color:var(--ink)}
+.skill-line{display:block;color:var(--muted);line-height:1.8;margin-top:6px}
+.skill-line b{color:var(--accent);font-weight:600;margin-right:6px;white-space:nowrap}
 
 /* callout */
 .callout{background:var(--header);color:rgba(243,239,228,.86);padding:30px 34px;margin:46px 0;border-radius:2px}

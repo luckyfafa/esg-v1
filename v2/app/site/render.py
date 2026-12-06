@@ -411,10 +411,34 @@ def _daily_article_body(ep: dict, base: str, heading: str = "h2") -> str:
         if ep["ratings"]
         else '<p class="muted">本期公开接口未返回评级结果；没有公开评级不等于评级差，也不补值。</p>'
     )
-    questions = "".join(f"<li>{esc(x)}</li>" for x in ep["questions"])
-    skills = "".join(
-        f"<li><strong>{esc(s['name'])}</strong><span>{esc(s['how'])}</span></li>" for s in ep["skills"]
-    )
+    question_items = []
+    for item in ep["questions"]:
+        if isinstance(item, dict):
+            answer = esc(item.get("a") or "")
+            answer_html = (
+                f'<div class="q-answer"><span class="q-label">参考答法</span>{answer}</div>'
+                if answer
+                else ""
+            )
+            question_items.append(f'<li><p class="q-text">{esc(item.get("q") or "")}</p>{answer_html}</li>')
+        else:
+            question_items.append(f'<li><p class="q-text">{esc(item)}</p></li>')
+    questions = "".join(question_items)
+    has_answers = any(isinstance(x, dict) and x.get("a") for x in ep["questions"])
+    has_practice = any(s.get("example") or s.get("practice") for s in ep["skills"])
+    question_heading = "三个咨询师问题（附参考答法）" if has_answers else "三个咨询师问题"
+    skill_heading = "可复用技能（含练习）" if has_practice else "可复用技能"
+
+    skill_items = []
+    for skill in ep["skills"]:
+        blocks = [f"<strong>{esc(skill['name'])}</strong>"]
+        blocks.append(f'<span class="skill-line"><b>怎么做</b>{esc(skill["how"])}</span>')
+        if skill.get("example"):
+            blocks.append(f'<span class="skill-line"><b>本期示例</b>{esc(skill["example"])}</span>')
+        if skill.get("practice"):
+            blocks.append(f'<span class="skill-line"><b>怎么练</b>{esc(skill["practice"])}</span>')
+        skill_items.append(f"<li>{''.join(blocks)}</li>")
+    skills = "".join(skill_items)
     return f"""
   <header class="article-head">
     <p class="kicker">{esc(ep['date'])} · {esc(ep['industry'])} · 第 {esc(ep.get('issue', ''))} 期</p>
@@ -454,12 +478,12 @@ def _daily_article_body(ep: dict, base: str, heading: str = "h2") -> str:
   </section>
 
   <section class="section">
-    <h3>三个咨询师问题</h3>
+    <h3>{question_heading}</h3>
     <ol class="question-list">{questions}</ol>
   </section>
 
   <section class="section">
-    <h3>可复用技能</h3>
+    <h3>{skill_heading}</h3>
     <ul class="skill-list">{skills}</ul>
   </section>
 

@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import tempfile
@@ -55,6 +56,12 @@ INDUSTRY_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
 def _short(text: str, limit: int = 40) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def _stable_pick(candidates: list[str], seed: str) -> str:
+    """同一家公司/日期稳定选一个角度，避免每日标题重复。"""
+    digest = hashlib.sha1(seed.encode("utf-8")).hexdigest()
+    return candidates[int(digest, 16) % len(candidates)]
 
 
 def infer_industry(name: str, title: str = "") -> str:
@@ -201,6 +208,7 @@ def build_episode(
     facts: dict,
     snapshot: dict,
     episode_date: date,
+    previous_angle: str | None = None,
 ) -> dict:
     ratings = _rating_rows(snapshot, episode_date)
     msci = next((r for r in ratings if r.get("agency") == "MSCI"), None)
@@ -214,19 +222,30 @@ def build_episode(
     pages = facts["pages"]
     reading_map = build_reading_map(facts)
     map_n = len(reading_map)
+    located_labels = [t["label"] for _, t in found]
+    assurance_level = facts.get("assurance_level") or "未检出独立鉴证声明"
 
-    if not facts["has_text"]:
-        angle = "文本层不可检索：先按目录搭阅读地图"
-    elif not outline_n:
-        angle = "没有书签的报告，怎么用关键词定位"
-    elif kind == "整合年报":
-        angle = "ESG 写在年报里：先定位，再判断"
-    elif page_of.get("scope3"):
-        angle = "范围三：这家公司把边界划到哪一步"
-    elif facts.get("assurance_level"):
-        angle = "有鉴证的 ESG 数据，可信度看哪一行"
-    else:
-        angle = "从目录到数据表：一份 ESG 报告的读法"
+    # 角度池：用报告自身特征组合，并避开上一期用过的角度，避免每天标题重复
+    angle_candidates: list[str] = []
+    if kind == "整合年报":
+        angle_candidates.append("ESG 写在年报里：先定位，再判断")
+    if pages >= 150:
+        angle_candidates.append(f"{pages} 页、{map_n} 个定位点：先搭骨架再读数字")
+    if outline_n:
+        angle_candidates.append(f"{outline_n} 条书签：把报告拆成 {map_n} 个定位点")
+    if facts.get("assurance_level"):
+        angle_candidates.append("有鉴证的数据，先核对鉴证范围")
+    if page_of.get("scope3"):
+        angle_candidates.append(f"范围三在哪一页：{industry}的价值链边界")
+    if page_of.get("board"):
+        angle_candidates.append("董事会声明：三句话判断是否真的在管")
+    if len(located_labels) >= 2:
+        angle_candidates.append(f"从{located_labels[0]}到{located_labels[-1]}：报告骨架怎么搭")
+    if not angle_candidates:
+        angle_candidates.append("从目录到数据表：一份 ESG 报告的读法")
+    angle = _stable_pick(angle_candidates, f"{episode_date.isoformat()}-{code}")
+    if previous_angle and angle == previous_angle and len(angle_candidates) > 1:
+        angle = angle_candidates[(angle_candidates.index(angle) + 1) % len(angle_candidates)]
 
     if facts["has_text"]:
         lead = f"{company}这份《{_short(report['title'], 46)}》共 {pages} 页，类型判断为{kind}"
@@ -244,8 +263,8 @@ def build_episode(
 
     why = (
         f"选这份报告，是因为它同时提供了三个可练习的点：{kind}的文件结构、"
-        f"{map_n} 个可核对章节、{len(ratings)} 家机构的公开评级。"
-        f"{industry}行业的读者可以把同一套定位动作复用到其他公司。"
+        f"{map_n} 个可核对章节（{'、'.join(located_labels[:3]) or '目录与数据表'}）、"
+        f"{len(ratings)} 家机构的公开评级。{industry}行业的读者可以把同一套定位动作复用到其他公司。"
     )
     if not ratings:
         why = (
@@ -260,12 +279,12 @@ def build_episode(
         f"类型判断为{kind}；可读取带页码的书签 {outline_n} 条。",
         f"关键词定位结果：{found_desc}。未定位：{missing_desc}。页码为 PDF 页序，需与报告目录核对。",
         f"文本中检出：{'、'.join(facts['standards']) or '未检出常见披露框架名称'}；"
-        f"鉴证：{facts.get('assurance_level') or '未检出独立鉴证声明'}。",
+        f"鉴证：{assurance_level}。",
     ]
     if page_of.get("scope3"):
         observations.append(
             f"范围三内容出现在 p{page_of['scope3']}。{industry}公司的价值链边界通常比直接排放更关键，"
-            "先确认报告覆盖了哪几类，再看是否给出数字。"
+            "先确认报告覆盖了哪几类，再看每一类是否给出数字、方法和同比解释。"
         )
     else:
         observations.append(
@@ -277,50 +296,195 @@ def build_episode(
         + f"；{sum(1 for r in ratings if r['stale'])} 家结果超过 {STALE_DAYS} 天。"
     )
 
-    questions = [
-        (
-            f"董事会在 p{page_of['board']} 的声明，是否同时覆盖监管、策略与目标检讨？"
-            if page_of.get("board")
-            else "报告有没有董事会层面的 ESG 声明？如果没有单独章节，它可能写在哪里？"
-        ),
-        (
-            "范围一/二/三的边界写在哪一页？哪些类别只给方法、没有数字？"
-            if page_of.get("scope1") or page_of.get("scope3")
-            else "报告用什么方式呈现排放数据：表格、图表还是叙述？"
-        ),
-        (
-            f"MSCI 为 {msci['rating']}（{msci.get('rating_date') or '日期未返回'}），"
-            "与国内机构的字母分档能不能直接比较？"
-            if msci
-            else "本期没有 MSCI 公开结果，能否据此判断公司评级高低？"
-        ),
-    ]
+    board_page = page_of.get("board")
+    materiality_page = page_of.get("materiality")
+    scope3_page = page_of.get("scope3")
+    assurance_page = page_of.get("assurance")
+    employee_page = page_of.get("employee")
+    energy_page = page_of.get("energy")
+    governance_page = page_of.get("governance")
+    supply_page = page_of.get("supply")
+
+    qa_pool: list[dict] = []
+    if board_page:
+        qa_pool.append(
+            {
+                "q": f"董事会声明在 p{board_page}。它有没有同时交代「谁监督、怎么监督、目标怎么检讨」？",
+                "a": (
+                    "先找三类句子：谁监督（董事会/委员会）、怎么监督（会议频率、风险是否纳入 ERM）、"
+                    "目标怎么检讨（年度 KPI、是否与薪酬挂钩）。三句都齐才算完整；只有愿景和项目介绍，"
+                    f"就记为「部分覆盖」。本期定位到 p{board_page}，具体表述要按该页核对，"
+                    "不能因为有一页声明就给满分。"
+                ),
+            }
+        )
+    if materiality_page:
+        qa_pool.append(
+            {
+                "q": f"重要性矩阵在 p{materiality_page}。哪三个议题被推到最前？它们分别对应哪一章、哪组 KPI？",
+                "a": (
+                    "先读横纵轴（影响重要性/财务重要性），再读矩阵旁的变化说明；把前三个议题抄下来，"
+                    "回目录找对应章节和数据表。矩阵只说明优先级，不说明绩效好坏；不要用议题位置代替 KPI。"
+                ),
+            }
+        )
+    if scope3_page:
+        qa_pool.append(
+            {
+                "q": f"范围三出现在 p{scope3_page}。它列了几类、哪几类只有方法没有数字、哪几类同比波动最大？",
+                "a": (
+                    "先做一张表：类别 / 方法 / 2025 数字 / 2024 数字 / 是否鉴证。支出法、平均数据法、"
+                    "供应商实测要分开；再对波动最大的类别回脚注找原因（项目阶段、纳入主体、方法变化）。"
+                    "若只有类别名称没有 tCO2e，不能当作已核算。"
+                ),
+            }
+        )
+    if assurance_page:
+        qa_pool.append(
+            {
+                "q": f"鉴证报告在 p{assurance_page}。哪些数字可以写「经第三方鉴证」，哪些只能写「企业披露」？",
+                "a": (
+                    "先找带 * 的指标清单、鉴证标准（ISAE 3000/3410 等）和保证等级；只有清单内、"
+                    "等级明确的数字才能写「经鉴证」，其余写「企业披露、未经独立鉴证」。"
+                ),
+            }
+        )
+    if employee_page:
+        qa_pool.append(
+            {
+                "q": f"员工数据在 p{employee_page}。女性占比、管理层女性占比、流失率和培训时数，哪两个最容易混用？",
+                "a": (
+                    "整体女性占比不能代替管理层女性占比；总流失不能代替自愿流失；平均培训时数要看清分母"
+                    "是全员还是有权限人群。先把定义和分母抄下来，再比较同比。"
+                ),
+            }
+        )
+    if energy_page:
+        qa_pool.append(
+            {
+                "q": f"能源数据在 p{energy_page}。总能耗、强度、可再生占比，三者为什么会给出不同结论？",
+                "a": (
+                    "总能耗看规模，强度看效率，可再生占比看结构；业务扩张时总量可能上升但强度下降。"
+                    "引用前先确认分母（GFA/收入/产量）和可再生口径（自建、PPA、REC）。"
+                ),
+            }
+        )
+    if governance_page:
+        qa_pool.append(
+            {
+                "q": f"治理章节在 p{governance_page}。反腐败培训覆盖率、举报案件数、结案数，哪一项最能说明执行？",
+                "a": (
+                    "制度看有没有政策与培训，执行看案件受理、结案和整改；培训覆盖率只说明触达，"
+                    "不说明有效。把三者并列，再看是否披露处罚与整改结果。"
+                ),
+            }
+        )
+    if supply_page:
+        qa_pool.append(
+            {
+                "q": f"供应链在 p{supply_page}。供应商评估覆盖率、重大不符合项、整改关闭率，先看哪一个？",
+                "a": (
+                    "先看评估覆盖率（分母），再看重大不符合项（风险），最后看整改关闭率（闭环）；"
+                    "只看覆盖率高会被「评估了但没整改」误导。"
+                ),
+            }
+        )
+
+    if len(qa_pool) >= 2:
+        start = int(hashlib.sha1(f"qa-{episode_date.isoformat()}-{code}".encode("utf-8")).hexdigest(), 16) % len(qa_pool)
+        picked = [qa_pool[start], qa_pool[(start + 1) % len(qa_pool)]]
+    elif qa_pool:
+        picked = [qa_pool[0]]
+    else:
+        picked = []
+    while len(picked) < 2:
+        picked.append(
+            {
+                "q": "报告有没有披露范围一/二/三的完整数据表？如果没有，缺口写在哪一页？",
+                "a": (
+                    "先找排放表；没有表就看数据附录。只有叙述没有数字时，不能把「已披露」当成「已核算」，"
+                    "要在笔记里标明缺口，并说明是文本层限制还是报告没有单列。"
+                ),
+            }
+        )
+
+    if msci:
+        q3 = (
+            f"MSCI 为 {msci['rating']}（{msci.get('rating_date') or '日期未返回'}）。"
+            "它能不能和国内机构的字母直接比较？"
+        )
+    else:
+        q3 = "本期没有 MSCI 公开结果，能否据此判断公司评级高低？"
+    assurance_note = (
+        f"本期鉴证为{assurance_level}（p{assurance_page}）" if assurance_page else f"本期鉴证为{assurance_level}"
+    )
+    a3 = (
+        "不能直接比较。先分清机构在量什么：MSCI 是行业相对的 ESG 风险/机会档位，"
+        "国内机构多为覆盖范围、行业调整不同的另一把尺。写法是并列机构、日期、分项，再回到报告原始 KPI；"
+        f"{assurance_note}，鉴证结论也不能替代评级。"
+    )
+    questions = picked + [{"q": q3, "a": a3}]
 
     skills = [
-        {"name": "报告类型识别", "how": "先看标题、期间与附件清单，确认是独立 ESG 报告、整合年报还是中期报告"},
         {
-            "name": "关键词定位",
-            "how": "用中英文关键词在 PDF 中检索章节，再回目录核对页码与起止范围",
+            "name": "报告类型与边界",
+            "how": "先看标题、报告期、运营控制边界和覆盖实体，再决定哪些数据能横向比较。",
+            "example": f"本期是{kind}，共 {pages} 页；引用排放、员工或废弃物前，先回到该表的脚注确认分母。",
+            "practice": "拿到新报告，先用三行写下「报告期 / 边界 / 覆盖实体」，再翻数据表。",
         },
-        (
-            {"name": "范围三边界", "how": "先列价值链类别，再确认哪些类别有数据、哪些只给方法"}
-            if page_of.get("scope3")
-            else {"name": "评级时效判断", "how": "先看机构与日期，超过 365 天的结果只作历史参考"}
-        ),
+        {
+            "name": "关键词定位 + 目录复核",
+            "how": "用中英文关键词找候选页，再回书签或目录核对章节起止；关键词会误命中前置说明。",
+            "example": f"本期定位到{'、'.join(located_labels[:4]) or '目录与数据表'}；鉴证报告这类独立章节优先信书签。",
+            "practice": "同一关键词至少找两页：一页正文、一页目录；对不上就以目录为准。",
+        },
+        {
+            "name": "范围三对账",
+            "how": "列类别、看方法、看单位、看同比、看鉴证；五件事缺一不可。",
+            "example": (
+                f"范围三在 p{scope3_page}；先数类别，再看每一类有没有 tCO2e、用什么方法、同比为什么变。"
+                if scope3_page
+                else "本期未定位到范围三；先确认是文本层限制还是报告没有单列。"
+            ),
+            "practice": "做一张 15 行表：类别 / 方法 / 2025 / 2024 / 是否鉴证 / 波动原因。",
+        },
+        {
+            "name": "评级分层",
+            "how": "先问机构在量什么，再看日期与分项，最后回到原始 KPI；不同机构的字母和分数不换算。",
+            "example": (
+                f"本期 {len(ratings)} 家机构有结果"
+                + (f"，MSCI 为 {msci['rating']}" if msci else "")
+                + "；把机构、日期、分项并列，不做跨机构排序。"
+            ),
+            "practice": "做三列对照：机构 / 它在量什么 / 我能回到报告哪一页。",
+        },
+        {
+            "name": "鉴证范围核对",
+            "how": "找鉴证标准、保证等级、结论措辞和带 * 的指标清单；只有清单内的数字才算被鉴证。",
+            "example": f"本期鉴证：{assurance_level}"
+            + (f"（p{assurance_page}）" if assurance_page else "")
+            + "；未打 * 的数字写「未经独立鉴证」。",
+            "practice": "引用任何数字前，先确认它有没有 *；没有 * 就标注来源与限制。",
+        },
     ]
 
     if not facts["has_text"]:
-        takeaway = "文本层不可检索时，先读目录与框架，再决定哪些页码值得人工翻。"
-    elif not outline_n:
-        takeaway = "没有书签不是障碍，关键词加目录同样能定位。"
+        takeaways = ["文本层不可检索时，先读目录与框架，再决定哪些页码值得人工翻。"]
     elif kind == "整合年报":
-        takeaway = "先确认文件类型，再谈章节与页码；否则越读越乱。"
+        takeaways = ["先确认文件类型，再谈章节与页码；否则越读越乱。"]
     elif page_of.get("scope3"):
-        takeaway = "范围三的难点不是算，而是先划清边界。"
+        takeaways = [
+            f"{industry}公司的碳，大半在价值链里；先把边界和方法读对，再谈减排。",
+            "范围三不是一张总表，而是十几套方法；先问每一类怎么算。",
+            "同比降了不等于减排了；先把项目阶段、纳入主体、方法变化拆开。",
+        ]
     elif facts.get("assurance_level"):
-        takeaway = "看到「鉴证」先问等级，再引用数字。"
+        takeaways = ["看到「鉴证」先问等级和范围，再引用数字。"]
+    elif not outline_n:
+        takeaways = ["没有书签不是障碍，关键词加目录同样能定位。"]
     else:
-        takeaway = "先定位，再判断；报告不是从头读到尾的。"
+        takeaways = ["先定位，再判断；报告不是从头读到尾的。"]
+    takeaway = _stable_pick(takeaways, f"takeaway-{code}")
 
     return {
         "slug": f"{episode_date.isoformat()}-{code}",
@@ -518,6 +682,7 @@ def main(argv: list[str] | None = None) -> int:
         facts=facts,
         snapshot=snapshot,
         episode_date=episode_date,
+        previous_angle=existing[-1].get("angle") if existing else None,
     )
 
     if args.dry_run:

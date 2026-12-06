@@ -20,7 +20,20 @@ TOPICS: list[tuple[str, str, tuple[str, ...], str, str, tuple[str, ...]]] = [
     (
         "board",
         "董事会声明",
-        ("董事會聲明", "董事会声明", "board statement", "statement from the board", "chairman's statement", "主席報告", "主席报告"),
+        (
+            "董事會聲明",
+            "董事会声明",
+            "board statement",
+            "statement from the board",
+            "message from the board",
+            "chairman's statement",
+            "chairman and ceo",
+            "letter from our chairman",
+            "letter from the chairman",
+            "chief executive's statement",
+            "主席報告",
+            "主席报告",
+        ),
         "B-13",
         "董事会对 ESG 的监管、策略与目标检讨",
         ("esg", "sustainability", "可持續", "可持续", "risk", "風險", "风险", "strategy", "策略"),
@@ -255,12 +268,21 @@ def extract_facts(pdf_path: Path, title: str) -> dict:
     topics: dict[str, dict] = {}
     for key, label, needles, clause, look_for, context in TOPICS:
         start = 2 if key == "board" else 4
-        page = _best_page(texts, needles, context, skip=toc, start=start)
-        if page is None:
-            # 放宽上下文限制再找一次，仍然避开目录页
-            page = _best_page(texts, needles, (), skip=toc, start=start)
-        if page is None:
-            page = _best_page(texts, needles, (), skip=toc, start=1)
+        if key == "board":
+            # 董事会声明通常在报告前部；不限制页数会被治理章节的高频词带走
+            window = texts[: min(30, len(texts))]
+            page = _best_page(window, needles, context, skip=toc, start=start)
+            if page is None:
+                page = _best_page(window, needles, (), skip=toc, start=start)
+            if page is None:
+                page = _best_page(texts, needles, (), skip=toc, start=start)
+        else:
+            page = _best_page(texts, needles, context, skip=toc, start=start)
+            if page is None:
+                # 放宽上下文限制再找一次，仍然避开目录页
+                page = _best_page(texts, needles, (), skip=toc, start=start)
+            if page is None:
+                page = _best_page(texts, needles, (), skip=toc, start=1)
         hit = _first_outline(outline, needles)
         topics[key] = {
             "key": key,
@@ -271,12 +293,38 @@ def extract_facts(pdf_path: Path, title: str) -> dict:
             "outline_title": hit["title"] if hit else None,
         }
 
+    # 董事会声明与鉴证报告通常是独立章节，目录/书签比关键词更可靠：
+    # “assurance”在“About this Report”里也会出现，关键词会误命中前置说明页。
+    for key in ("board", "assurance"):
+        topic = topics[key]
+        if topic["outline_title"]:
+            outline_page = next(
+                (x["page"] for x in outline if x["title"] == topic["outline_title"]), None
+            )
+            if outline_page:
+                topic["page"] = outline_page
+
     assurance_text = " ".join(texts[topics["assurance"]["page"] - 1 : topics["assurance"]["page"] + 1]) if topics["assurance"]["page"] else joined
-    if "reasonable assurance" in assurance_text.lower() or "合理保證" in assurance_text or "合理保证" in assurance_text:
+    assurance_low = assurance_text.lower()
+    has_reasonable = (
+        "reasonable assurance" in assurance_low
+        or "reasonable level of assurance" in assurance_low
+        or "合理保證" in assurance_text
+        or "合理保证" in assurance_text
+    )
+    has_limited = (
+        "limited assurance" in assurance_low
+        or "limited level of assurance" in assurance_low
+        or "有限保證" in assurance_text
+        or "有限保证" in assurance_text
+    )
+    if has_reasonable and has_limited:
+        assurance_level = "混合：部分合理保证、部分有限保证"
+    elif has_reasonable:
         assurance_level = "合理保证（reasonable assurance）"
-    elif "limited assurance" in assurance_text.lower() or "有限保證" in assurance_text or "有限保证" in assurance_text:
+    elif has_limited:
         assurance_level = "有限保证（limited assurance）"
-    elif any(k in assurance_text.lower() for k in ("assurance report", "verification statement", "independent practitioner")):
+    elif any(k in assurance_low for k in ("assurance report", "verification statement", "independent practitioner")):
         assurance_level = "已检出独立鉴证声明（未注明等级）"
     else:
         assurance_level = None

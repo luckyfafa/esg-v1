@@ -65,7 +65,9 @@ def build_posts(ep: dict, url: str) -> list[dict]:
     report = ep.get("report") or {}
     title = _one_line(report.get("title")) or "ESG 报告"
     release = _one_line(report.get("release_date"))
-    questions = [_one_line(q) for q in (ep.get("questions") or [])][:3]
+    questions = [
+        _one_line(q.get("q") if isinstance(q, dict) else q) for q in (ep.get("questions") or [])
+    ][:3]
 
     point_lines = "\n".join(f"· {p}" for p in points)
     page_text = f"共 {pages} 页，" if pages else ""
