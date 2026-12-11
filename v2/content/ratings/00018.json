@@ -1,0 +1,44 @@
+{
+  "code": "00018",
+  "symbol": "hk00018",
+  "company": "東方傳媒集團",
+  "fetched_at": "2026-12-11",
+  "source": "新浪财经 ESG 公开数据",
+  "source_url": "https://finance.sina.com.cn/",
+  "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
+  "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。",
+  "ratings": [
+    {
+      "agency": "联合赤道",
+      "rating": "B-",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "中诚信",
+      "rating": "BB",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "46.84(B)",
+      "rating_date": "2026Q4",
+      "environmental": "30.23(C)",
+      "social": "32.79(C)",
+      "governance": "64.98(A)"
+    },
+    {
+      "agency": "妙盈",
+      "rating": "BBB",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    }
+  ]
+}
