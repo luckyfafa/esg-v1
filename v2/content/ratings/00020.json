@@ -1,0 +1,68 @@
+{
+  "code": "00020",
+  "symbol": "hk00020",
+  "company": "商湯－Ｗ",
+  "fetched_at": "2026-12-13",
+  "source": "新浪财经 ESG 公开数据",
+  "source_url": "https://finance.sina.com.cn/",
+  "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
+  "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。",
+  "ratings": [
+    {
+      "agency": "MSCI",
+      "rating": "BBB",
+      "rating_date": "2026-11-11",
+      "environmental": "6.06",
+      "social": "4.87",
+      "governance": "3.36"
+    },
+    {
+      "agency": "商道融绿",
+      "rating": "B+",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "联合赤道",
+      "rating": "A+",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "中诚信",
+      "rating": "A-",
+      "rating_date": "2026Q2",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "61.53(A)",
+      "rating_date": "2026Q4",
+      "environmental": "38.23(CC)",
+      "social": "68.8(A)",
+      "governance": "71.86(AA)"
+    },
+    {
+      "agency": "华证",
+      "rating": "BBB",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "妙盈",
+      "rating": "A",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    }
+  ]
+}
