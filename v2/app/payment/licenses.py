@@ -53,9 +53,10 @@ def issue(order_no: str) -> str:
 
 
 def verify(code: str) -> str:
-    """校验授权码；通过返回商品 scope（template / report / polish），否则空串。
+    """校验授权码；通过返回商品 scope（template / template_lite / report / polish），否则空串。
 
-    scope 由订单号里嵌入的商品码反查商品表决定，三种商品互不通用。
+    scope 由订单号里嵌入的商品码反查商品表决定，各商品互不通用；
+    完整采集表（template）额外可解锁精简版，反之不行。
     """
     code = (code or "").strip()
     if not code:
@@ -90,7 +91,7 @@ def _template_override_codes() -> set[str]:
 
 
 def _scoped_codes() -> dict[str, str]:
-    """手动码：SCOPED_LICENSE_CODES=report:CODE1,polish:CODE2,template:CODE3。"""
+    """手动码：SCOPED_LICENSE_CODES=report:CODE1,polish:CODE2,template:CODE3,template_lite:CODE4。"""
     raw = os.environ.get("SCOPED_LICENSE_CODES", "")
     out: dict[str, str] = {}
     for part in re.split(r"[,;\s]+", raw):
@@ -99,6 +100,6 @@ def _scoped_codes() -> dict[str, str]:
         scope, _, value = part.partition(":")
         scope = scope.strip().lower()
         value = value.strip().upper()
-        if value and scope in ("template", "report", "polish"):
+        if value and scope in ("template", "template_lite", "report", "polish"):
             out[value] = scope
     return out

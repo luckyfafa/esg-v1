@@ -492,7 +492,7 @@
       <div class="card">
         <div class="drop" id="drop">
           <b>点击或拖拽上传采集表</b>
-          <span>.xlsx / .xlsm，10MB 以内 · 没有模板？<a href="/client/template-lite" onclick="return downloadLiteTemplate(event)">免费下载精简版</a> · <a href="/tools/collection-template" onclick="return downloadTemplate(event)">获取完整版（付费）</a></span>
+          <span>.xlsx / .xlsm，10MB 以内 · 没有模板？<a href="/client/template-lite" onclick="return downloadLiteTemplate(event)">下载精简版（付费）</a> · <a href="/tools/collection-template" onclick="return downloadTemplate(event)">获取完整版（付费）</a></span>
           <input type="file" id="file" accept=".xlsx,.xlsm" class="hide">
         </div>
         <div id="fname" class="muted hide" style="margin-top:10px"></div>
@@ -806,7 +806,12 @@
       </div>
     </div>
 
-    <div class="grid g3" style="margin-top:14px">
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card flat">
+        <h3 style="margin-top:0">精简采集表 · ¥99</h3>
+        <p class="muted">20 项核心指标（E9 / S6 / G5），结构与完整版一致，填好可直接上传诊断。</p>
+        <button class="btn ghost" onclick="buyProduct('esg-template-lite','pricing')">单独购买</button>
+      </div>
       <div class="card flat">
         <h3 style="margin-top:0">完整采集表 · ¥299</h3>
         <p class="muted">82 项核心 + 48 题港府问卷，单企业授权，含 1 年更新。</p>
@@ -824,7 +829,7 @@
       </div>
     </div>
     <p style="font-size:12.5px;color:var(--muted);margin-top:10px">
-      三者授权互相独立：采集表码不能解锁报告或润色版，反之亦然。已购采集表升级完整报告或润色版，可申请 ¥299 抵扣（人工核销，避免重复折扣）。
+      四码互相独立：精简版码只能下载精简版，不能解锁完整采集表、报告或润色版；已购采集表升级完整报告或润色版，可申请 ¥299 抵扣（人工核销，避免重复折扣）。
     </p>
     <div class="notice" style="margin-top:18px">
       <div><b>港府 ESG 补助其实没那么难。</b> ESG Ready 最高 15 万、政府 1:1 配对，申请材料里最耗时的是诊断和碳核算底稿——这两块基础版和专业版就能完成。剩下的计划书、报价与递交，交给定制版。先诊断，再申请，不要为了申请而申请。</div>
@@ -2154,7 +2159,10 @@ async function downloadUrl(url, filename, fallbackEvent) {
 function downloadLiteTemplate(e) {
   if (e) e.preventDefault();
   track("download_template", { source: "app-lite" });
-  downloadUrl("/client/template-lite", "ESG数据采集表-精简版.xlsx", e);
+  ESGPay.ensure({ productId: "esg-template-lite", source: "app-lite" }).then(code => {
+    if (!code) return;
+    downloadUrl("/client/template-lite?code=" + encodeURIComponent(code), "ESG数据采集表-精简版.xlsx");
+  });
   return false;
 }
 
@@ -2202,6 +2210,10 @@ async function buyProduct(id, source) {
   if (!code) return;
   if (id === "esg-template") {
     downloadUrl("/client/template?code=" + encodeURIComponent(code), "ESG数据采集表模板.xlsx");
+    return;
+  }
+  if (id === "esg-template-lite") {
+    downloadUrl("/client/template-lite?code=" + encodeURIComponent(code), "ESG数据采集表-精简版.xlsx");
     return;
   }
   if (id === "esg-report") {

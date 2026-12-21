@@ -16,6 +16,22 @@
     "active": true
   },
   {
+    "id": "esg-template-lite",
+    "orderCode": "TL",
+    "scope": "template_lite",
+    "shortName": "精简采集表",
+    "name": "非上市企业ESG数据采集表（精简版 · 20 项）",
+    "desc": "20 项核心指标 · 单企业授权 · 含 1 年更新",
+    "priceFen": 9900,
+    "benefits": [
+      "20 项核心：E9 / S6 / G5，覆盖能耗、水、废弃物、员工与治理",
+      "结构与完整版一致，填好即可上传诊断",
+      "数据可直接迁移到完整版，无需重填",
+      "单企业授权，含 1 年版本更新"
+    ],
+    "active": true
+  },
+  {
     "id": "esg-report",
     "orderCode": "RP",
     "scope": "report",

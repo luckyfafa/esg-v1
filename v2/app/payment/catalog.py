@@ -37,7 +37,7 @@ def _load() -> list[dict]:
             continue
         if len(code) != 2 or not code.isalpha():
             continue
-        if scope not in ("template", "report", "polish"):
+        if scope not in ("template", "template_lite", "report", "polish"):
             continue
         items.append(
             {

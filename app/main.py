@@ -763,12 +763,26 @@ def build_client_report_endpoint(
 
 
 @app.get("/client/template-lite", tags=["client"])
-def download_client_template_lite():
-    """免费下载精简版采集表（20 项核心指标）：无需授权码。
+def download_client_template_lite(
+    request: Request,
+    code: str = Query("", description="精简版采集表授权码（管理员口令亦可）"),
+):
+    """下载精简版采集表（20 项核心指标）：需「精简采集表」授权码。
 
-    精简版只含 E 9 / S 6 / G 5 共 20 项，结构与完整版一致，可直接上传诊断；
-    完整版 82 项（行业特有、证据索引、行业对标）仍需付费授权。
+    精简版只含 E 9 / S 6 / G 5 共 20 项，结构与完整版一致，可直接上传诊断。
+    完整采集表授权码同样可下载精简版（完整版包含全部字段），反之不行。
     """
+    if _license_plan(code) not in ("admin", "template", "template_lite"):
+        if "text/html" in (request.headers.get("accept") or ""):
+            return RedirectResponse("/tools/collection-template?unlock=1#unlock", status_code=303)
+        raise HTTPException(
+            status_code=402,
+            detail={
+                "code": "TEMPLATE_LITE_LOCKED",
+                "message": "精简版采集表需「精简采集表」授权码，指标清单仍可免费查看。",
+                "unlock_url": "/tools/collection-template?unlock=1#unlock",
+            },
+        )
     tpl = Path(__file__).resolve().parent.parent / "docs" / "非上市企业ESG数据采集表-精简版.xlsx"
     if not tpl.exists():
         raise HTTPException(status_code=404, detail="精简版模板文件不存在")
@@ -1054,8 +1068,9 @@ def _license_plan(code: str) -> str:
 def entitle_check(code: str = "", scope: str = "export"):
     """校验授权码与作用域。
 
-    template / report（export 同义）/ polish 三者互相独立，各码只能解锁自己的商品；
-    any 接受任一有效码；管理员口令始终直通。默认 export 供报告导出使用。
+    template / template_lite / report（export 同义）/ polish 各自独立，各码只能解锁自己的商品；
+    完整采集表码额外可解锁精简版；any 接受任一有效码；管理员口令始终直通。
+    默认 export 供报告导出使用。
     """
     plan = _license_plan(code)
     scope = (scope or "export").strip().lower()
@@ -1063,6 +1078,9 @@ def entitle_check(code: str = "", scope: str = "export"):
         scope = "report"
     if scope == "any":
         entitled = bool(plan)
+    elif scope == "template_lite":
+        # 完整采集表包含精简版全部字段，已购完整版无需再买精简版
+        entitled = plan in ("template_lite", "template", "admin")
     else:
         entitled = plan in (scope, "admin")
     return {"entitled": entitled, "plan": plan}

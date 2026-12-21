@@ -146,8 +146,8 @@
     });
 
     var lite = el("div", { "class": "esgpay-lite" });
-    lite.innerHTML = '<b>只想先试填？</b>免费精简版含 20 项核心指标（E9 / S6 / G5），同样可以上传诊断；' +
-      '不含行业特有指标、证据索引与行业对标。<a href="/client/template-lite" download>免费下载精简版</a>';
+    lite.innerHTML = '<b>预算有限？</b>另有 20 项核心指标的精简版采集表可单独购买，' +
+      '结构与完整版一致、填好同样可以上传诊断。<a href="/tools/collection-template">查看精简版</a>';
 
     var payBox = el("div", { "class": "esgpay-pay" });
     var buy = el("button", { "class": "esgpay-btn", type: "button" }, "微信扫码支付");

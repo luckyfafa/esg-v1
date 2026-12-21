@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>非上市企业 ESG 数据采集表下载（免费精简版 20 项 + 完整版 82 项）｜ESG 智能报告系统</title>
-<meta name="description" content="免费下载非上市企业 ESG 采集表精简版（20 项核心指标，可直接上传诊断）；完整版 82 项含行业特有指标、证据索引与行业对标，付费获取。E-环境、S-社会、G-治理三表，附填写规则与碳核算字段。">
+<title>非上市企业 ESG 数据采集表下载（精简版 20 项 / 完整版 82 项）｜ESG 智能报告系统</title>
+<meta name="description" content="非上市企业 ESG 采集表：精简版 20 项核心指标，完整版 82 项含行业特有指标、证据索引与行业对标，均为单企业授权、付款后立即下载。E-环境、S-社会、G-治理三表，附填写规则与碳核算字段，指标清单可免费查看。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://esg-v1-0uyh.onrender.com/tools/collection-template">
 <meta property="og:type" content="article">
@@ -91,29 +91,29 @@
   </div>
 </header>
 <main>
-  <span class="tag">免费精简版可直接下载 · 完整版付费</span>
+  <span class="tag">精简版与完整版均为付费下载 · 指标清单免费查看</span>
   <h1>非上市企业 ESG 数据采集表（E/S/G 三表）</h1>
-  <p class="lead">免费精简版含 20 项核心指标（E 9 / S 6 / G 5），下载后可直接上传诊断；完整版 82 项核心指标（另含港府问卷 48 题），增加全部必填项、行业特有指标、证据索引与行业对标分位，适合对外披露、客户审核与资助申请。</p>
+  <p class="lead">精简版含 20 项核心指标（E 9 / S 6 / G 5），下载后可直接上传诊断；完整版 82 项核心指标（另含港府问卷 48 题），增加全部必填项、行业特有指标、证据索引与行业对标分位，适合对外披露、客户审核与资助申请。两版均为单企业授权，付款后立即下载。</p>
 
   <div class="cta">
-    <a class="btn" href="/client/template-lite" id="get-lite">免费下载精简版（20 项）</a>
+    <button class="btn" type="button" id="get-lite">购买并下载精简版（<span data-lite-price>¥99</span>）</button>
     <button class="btn ghost" type="button" id="get-template">获取完整版（<span data-full-price>¥299</span>）</button>
     <a class="btn ghost" href="/api/carbon/template">免费下载碳核算活动模板（.csv）</a>
     <a class="btn ghost" href="#whats-inside">看指标清单</a>
   </div>
 
   <div class="card" id="unlock" style="border-color:#C9DCD2;background:var(--soft)">
-    <h3 style="margin-top:0">免费精简版与完整版怎么选</h3>
+    <h3 style="margin-top:0">精简版与完整版怎么选</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px">
       <div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px">
-        <div style="font-weight:700;color:var(--green)">免费精简版 · ¥0</div>
+        <div style="font-weight:700;color:var(--green)">精简版 · <span data-lite-price>¥99</span>／企业</div>
         <ul style="margin:6px 0 10px 18px;font-size:13px">
           <li>20 项核心指标（E9 / S6 / G5）</li>
           <li>覆盖能耗、范围一/二、水、废弃物、员工结构、安全、董事会与反腐</li>
           <li>可上传系统做诊断（缺口清单只按这 20 项计算）</li>
           <li>不含行业特有指标、证据索引、行业对标</li>
         </ul>
-        <a class="btn" href="/client/template-lite" id="get-lite-2" style="display:block;text-align:center">免费下载</a>
+        <button class="btn" type="button" id="get-lite-2" style="display:block;width:100%">购买并下载精简版</button>
       </div>
       <div style="background:#fff;border:1px solid #9FBFAC;border-radius:8px;padding:12px 14px">
         <div style="font-weight:700">完整版 · <span data-full-price>¥299</span>／企业</div>
@@ -128,7 +128,7 @@
     </div>
     <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">两版结构一致、都能上传诊断；精简版的数据可直接迁移到完整版，无需重填。</p>
     <div style="margin-top:12px">
-      <label for="license-input" style="font-weight:700;font-size:13.5px">已有完整版授权码</label>
+      <label for="license-input" style="font-weight:700;font-size:13.5px">已有采集表授权码（精简版 / 完整版）</label>
       <div style="display:flex;gap:8px;margin-top:4px">
         <input id="license-input" placeholder="ESG-订单号-签名" autocomplete="off" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff">
         <button class="btn" type="button" id="license-ok">解锁下载</button>
@@ -144,7 +144,7 @@
   <p style="font-size:12.5px;color:var(--muted)">采集表只是底稿：上传本表可生成 11 章完整诊断报告（¥1,980），也可直接生成 16 章上市公司风格润色版（¥4,980）。<a href="/#pricing">查看方案与授权说明</a>；已购完整表升级可申请 ¥299 抵扣。</p>
 
   <h2 id="whats-inside">完整版包含什么</h2>
-  <p style="font-size:13px;color:var(--muted)">以下为完整版（¥299）结构；免费精简版仅保留其中 20 项核心指标，其余字段不提供。</p>
+  <p style="font-size:13px;color:var(--muted)">以下为完整版（¥299）结构；精简版（¥99）仅保留其中 20 项核心指标，其余字段不提供。</p>
   <p>采集表按三个维度分页，另附行业特有指标、证据索引和行业对标：</p>
   <table>
     <thead><tr><th>分页</th><th>内容</th><th>数量</th></tr></thead>
@@ -288,50 +288,24 @@ document.querySelectorAll('a[href^="/api/carbon/template"]').forEach(function (a
   });
 });
 
-/* 免费精简版：无需授权码，直接下载 */
-function downloadLite(ev) {
-  if (ev) ev.preventDefault();
-  fetch('/client/template-lite')
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.blob();
-    })
-    .then(function (blob) {
-      var u = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = u;
-      a.download = 'ESG数据采集表-精简版.xlsx';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 3000);
-      if (window.gtag) gtag('event', 'download_template', { source: 'landing-lite' });
-    })
-    .catch(function (e) {
-      var msg = document.getElementById('license-msg');
-      if (msg) msg.textContent = '精简版下载失败：' + e.message + '，请刷新后重试。';
-    });
-}
-['get-lite', 'get-lite-2'].forEach(function (id) {
-  var el = document.getElementById(id);
-  if (el) el.addEventListener('click', downloadLite);
-});
+/* 采集表下载：两版各自独立授权，授权码 → 带 code 下载 */
+var TEMPLATES = {
+  'esg-template': { url: '/client/template', file: 'ESG数据采集表模板.xlsx', scope: 'template', source: 'landing-collection' },
+  'esg-template-lite': { url: '/client/template-lite', file: 'ESG数据采集表-精简版.xlsx', scope: 'template_lite', source: 'landing-lite' }
+};
 
-/* 价格以后端商品表为准（改价无需改页面） */
-fetch('/api/pay/config', { cache: 'no-store' })
-  .then(function (r) { return r.json(); })
-  .then(function (cfg) {
-    var p = (cfg.products || [])[0];
-    if (!p) return;
-    document.querySelectorAll('[data-full-price]').forEach(function (el) {
-      el.textContent = '¥' + p.price;
-    });
-  })
-  .catch(function () {});
+function rememberCode(code, pid) {
+  try {
+    localStorage.setItem('esg_license:' + pid, code);
+    if (pid === 'esg-template') localStorage.setItem('esg_license', code);
+  } catch (_) {}
+}
 
 /* 付费采集表：授权码 → 带 code 下载 */
-function downloadTemplateXlsx(code) {
-  if (!code) return;
-  fetch('/client/template?code=' + encodeURIComponent(code))
+function downloadTemplateXlsx(code, pid) {
+  var t = TEMPLATES[pid || 'esg-template'];
+  if (!t || !code) return;
+  fetch(t.url + '?code=' + encodeURIComponent(code))
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.blob();
@@ -340,11 +314,11 @@ function downloadTemplateXlsx(code) {
       var u = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = u;
-      a.download = 'ESG数据采集表模板.xlsx';
+      a.download = t.file;
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 3000);
-      if (window.gtag) gtag('event', 'download_template', { source: 'landing-collection' });
+      if (window.gtag) gtag('event', 'download_template', { source: t.source });
     })
     .catch(function (e) {
       var msg = document.getElementById('license-msg');
@@ -352,16 +326,22 @@ function downloadTemplateXlsx(code) {
     });
 }
 
-function buyTemplate() {
-  if (!window.ESGPay) { location.href = '/tools/collection-template#unlock'; return; }
-  ESGPay.ensure({ productId: 'esg-template', source: 'landing-collection' }).then(function (code) {
-    if (code) downloadTemplateXlsx(code);
-  });
+function buyTemplate(pid) {
+  return function () {
+    if (!window.ESGPay) { location.href = '#unlock'; return; }
+    ESGPay.ensure({ productId: pid, source: TEMPLATES[pid].source }).then(function (code) {
+      if (code) downloadTemplateXlsx(code, pid);
+    });
+  };
 }
-var b1 = document.getElementById('get-template');
-var b2 = document.getElementById('get-template-2');
-if (b1) b1.addEventListener('click', buyTemplate);
-if (b2) b2.addEventListener('click', buyTemplate);
+['get-template', 'get-template-2'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('click', buyTemplate('esg-template'));
+});
+['get-lite', 'get-lite-2'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('click', buyTemplate('esg-template-lite'));
+});
 
 var li = document.getElementById('license-input');
 var lok = document.getElementById('license-ok');
@@ -372,16 +352,44 @@ if (lok) {
     if (!code) { msg.textContent = '请先粘贴授权码'; return; }
     lok.disabled = true;
     msg.textContent = '校验中…';
-    (window.ESGPay ? ESGPay.verify(code) : Promise.resolve(false)).then(function (ok) {
-      lok.disabled = false;
-      if (!ok) { msg.textContent = '授权码无效，请核对后重试，或联系人工协助。'; return; }
-      try { localStorage.setItem('esg_license', code); } catch (_) {}
-      msg.textContent = '已解锁，正在下载…';
-      downloadTemplateXlsx(code);
+    var verify = window.ESGPay ? ESGPay.verify : function () { return Promise.resolve(false); };
+    verify(code, 'template').then(function (full) {
+      if (full) {
+        lok.disabled = false;
+        rememberCode(code, 'esg-template');
+        msg.textContent = '已解锁完整版，正在下载…';
+        downloadTemplateXlsx(code, 'esg-template');
+        return;
+      }
+      verify(code, 'template_lite').then(function (lite) {
+        lok.disabled = false;
+        if (!lite) { msg.textContent = '授权码无效，请核对后重试，或联系人工协助。'; return; }
+        rememberCode(code, 'esg-template-lite');
+        msg.textContent = '已解锁精简版，正在下载…';
+        downloadTemplateXlsx(code, 'esg-template-lite');
+      });
     });
   });
 }
 if (li) li.addEventListener('keydown', function (e) { if (e.key === 'Enter') lok.click(); });
+
+/* 价格以后端商品表为准（改价无需改页面） */
+fetch('/api/pay/config', { cache: 'no-store' })
+  .then(function (r) { return r.json(); })
+  .then(function (cfg) {
+    var items = cfg.products || [];
+    var price = function (pid) {
+      for (var i = 0; i < items.length; i += 1) {
+        if (items[i].id === pid) return items[i].price;
+      }
+      return '';
+    };
+    var full = price('esg-template');
+    var lite = price('esg-template-lite');
+    if (full) document.querySelectorAll('[data-full-price]').forEach(function (el) { el.textContent = '¥' + full; });
+    if (lite) document.querySelectorAll('[data-lite-price]').forEach(function (el) { el.textContent = '¥' + lite; });
+  })
+  .catch(function () {});
 
 /* /client/template 未授权会跳到 ?unlock=1，滚动到获取卡片 */
 if (new URLSearchParams(location.search).get('unlock')) {
