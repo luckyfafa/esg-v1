@@ -1,0 +1,84 @@
+{
+  "code": "02899",
+  "symbol": "hk02899",
+  "company": "紫金矿业",
+  "fetched_at": "2026-12-22",
+  "source": "新浪财经 ESG 公开数据",
+  "source_url": "https://finance.sina.com.cn/",
+  "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
+  "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。",
+  "ratings": [
+    {
+      "agency": "MSCI",
+      "rating": "A",
+      "rating_date": "2026-12-15",
+      "environmental": "5.91",
+      "social": "3.82",
+      "governance": "5.74"
+    },
+    {
+      "agency": "标普",
+      "rating": "30+",
+      "rating_date": "2026-09-17",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "商道融绿",
+      "rating": "A-",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "联合赤道",
+      "rating": "AA-",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "中诚信",
+      "rating": "AA",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "86.28(AAA)",
+      "rating_date": "2026Q4",
+      "environmental": "93.64(AAA)",
+      "social": "67.01(A)",
+      "governance": "93.91(AAA)"
+    },
+    {
+      "agency": "华证",
+      "rating": "AAA",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "妙盈",
+      "rating": "AA",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "中财绿金院",
+      "rating": "B",
+      "rating_date": "2021Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    }
+  ]
+}
