@@ -1,0 +1,44 @@
+{
+  "code": "03223",
+  "symbol": "hk03223",
+  "company": "君正股份",
+  "fetched_at": "2026-12-24",
+  "source": "新浪财经 ESG 公开数据",
+  "source_url": "https://finance.sina.com.cn/",
+  "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
+  "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。",
+  "ratings": [
+    {
+      "agency": "MSCI",
+      "rating": "CCC",
+      "rating_date": "2026-12-18",
+      "environmental": "2.57",
+      "social": "2.31",
+      "governance": "5.19"
+    },
+    {
+      "agency": "标普",
+      "rating": "10+",
+      "rating_date": "2026-09-30",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "联合赤道",
+      "rating": "AA-",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "72.22(AA)",
+      "rating_date": "2026Q4",
+      "environmental": "69.54(A)",
+      "social": "63.77(A)",
+      "governance": "83.65(AAA)"
+    }
+  ]
+}
