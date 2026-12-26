@@ -2,7 +2,7 @@
   "code": "03223",
   "symbol": "hk03223",
   "company": "君正股份",
-  "fetched_at": "2026-12-24",
+  "fetched_at": "2026-12-26",
   "source": "新浪财经 ESG 公开数据",
   "source_url": "https://finance.sina.com.cn/",
   "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
