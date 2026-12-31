@@ -2,7 +2,7 @@
   "code": "03268",
   "symbol": "hk03268",
   "company": "美格智能",
-  "fetched_at": "2026-12-29",
+  "fetched_at": "2026-12-31",
   "source": "新浪财经 ESG 公开数据",
   "source_url": "https://finance.sina.com.cn/",
   "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
