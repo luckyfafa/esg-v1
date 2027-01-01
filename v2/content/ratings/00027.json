@@ -1,0 +1,76 @@
+{
+  "code": "00027",
+  "symbol": "hk00027",
+  "company": "銀河娛樂",
+  "fetched_at": "2027-01-01",
+  "source": "新浪财经 ESG 公开数据",
+  "source_url": "https://finance.sina.com.cn/",
+  "api": "https://global.finance.sina.com.cn/api/openapi.php/EsgService.getEsgStockInfo",
+  "note": "仅保留接口返回的机构与结果；未覆盖的机构不补值。不同机构口径不同，分数不可横向比较。",
+  "ratings": [
+    {
+      "agency": "MSCI",
+      "rating": "BB",
+      "rating_date": "2026-12-18",
+      "environmental": "5.8",
+      "social": "4.78",
+      "governance": "4.2"
+    },
+    {
+      "agency": "标普",
+      "rating": "20+",
+      "rating_date": "2026-09-02",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "商道融绿",
+      "rating": "A-",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "联合赤道",
+      "rating": "A+",
+      "rating_date": "2026Q4",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "中诚信",
+      "rating": "BBB-",
+      "rating_date": "2027Q1",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "秩鼎",
+      "rating": "68.34(A)",
+      "rating_date": "2026Q4",
+      "environmental": "72.45(AA)",
+      "social": "53.72(BB)",
+      "governance": "77.47(AA)"
+    },
+    {
+      "agency": "华证",
+      "rating": "A",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    },
+    {
+      "agency": "妙盈",
+      "rating": "AA",
+      "rating_date": "2026Q3",
+      "environmental": null,
+      "social": null,
+      "governance": null
+    }
+  ]
+}
